@@ -3,13 +3,13 @@ from typing import List, Optional
 from datetime import datetime
 
 class FlightRequest(BaseModel):
-    origin: str = Field(..., min_length=3, max_length=3)
-    destination: str = Field(..., min_length=3, max_length=3)
+    origin: str = Field(description="Origin airport code", min_length=3, max_length=3)
+    destination: str = Field(description="Destination airport code", min_length=3, max_length=3)
     outbound_date: str
     return_date: str
 
 class HotelRequest(BaseModel):
-    location: str = Field(..., min_length=2)
+    location: str = Field(description="Hotel location", min_length=2)
     check_in_date: str
     check_out_date: str
 
@@ -27,7 +27,7 @@ class FlightInfo(BaseModel):
 class HotelInfo(BaseModel):
     name: str
     price: str
-    rating: float = Field(..., ge=0.0, le=5.0)
+    rating: float = Field(description="Rating between 0.0 and 5.0", ge=0.0, le=5.0)
     location: str
     link: str
 
