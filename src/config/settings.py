@@ -3,14 +3,12 @@ from functools import lru_cache
 
 class Settings(BaseSettings):
     """Application settings"""
-    APP_NAME: str = "Travel Planner"
-    DEBUG: bool = True
+    APP_NAME: str = "AI Travel Planner"
+    DEBUG: bool = False
     API_V1_STR: str = "/api/v1"
-    
-    # Mock Data Settings
-    MOCK_FLIGHTS_COUNT: int = 6
-    MOCK_HOTELS_COUNT: int = 9
-    
+    GEMINI_API_KEY: str
+    SERP_API_KEY: str
+
     class Config:
         env_file = ".env"
 
