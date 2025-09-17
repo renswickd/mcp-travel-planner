@@ -1,9 +1,9 @@
 fastapi
 uvicorn
-streamlit
-python-dotenv
 pydantic
-langchain
+python-dotenv
+google-search-results
 crewai
-faker
-pytest
+langchain
+langchain-google-genai
+requests

@@ -1,6 +1,5 @@
 from pydantic import BaseModel, Field
-from typing import List, Optional
-from datetime import datetime
+from typing import List
 
 class FlightRequest(BaseModel):
     origin: str = Field(description="Origin airport code", min_length=3, max_length=3)
