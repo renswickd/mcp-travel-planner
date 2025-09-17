@@ -1,16 +1,13 @@
 from pydantic import BaseModel, Field
-from typing import List
+from typing import List, Optional
+from datetime import date
 
-class FlightRequest(BaseModel):
-    origin: str = Field(description="Origin airport code", min_length=3, max_length=3)
-    destination: str = Field(description="Destination airport code", min_length=3, max_length=3)
-    outbound_date: str
-    return_date: str
-
-class HotelRequest(BaseModel):
-    location: str = Field(description="Hotel location", min_length=2)
+class SearchRequest(BaseModel):
+    location: str
     check_in_date: str
     check_out_date: str
+    guests: int = Field(default=2, ge=1)
+    currency: Optional[str] = "USD"
 
 class FlightInfo(BaseModel):
     airline: str
@@ -20,26 +17,18 @@ class FlightInfo(BaseModel):
     departure: str
     arrival: str
     travel_class: str
-    return_date: str
-    airline_logo: str
+    airline_logo: Optional[str]
 
 class HotelInfo(BaseModel):
     name: str
     price: str
-    rating: float = Field(description="Rating between 0.0 and 5.0", ge=0.0, le=5.0)
+    rating: float = Field(ge=0.0, le=5.0)
     location: str
     link: str
+    thumbnail: Optional[str]
 
-class AIResponse(BaseModel):
+class SearchResponse(BaseModel):
     flights: List[FlightInfo] = []
     hotels: List[HotelInfo] = []
-    ai_flight_recommendation: str = ""
-    ai_hotel_recommendation: str = ""
-    itinerary: str = ""
-
-class ItineraryRequest(BaseModel):
-    destination: str
-    check_in_date: str
-    check_out_date: str
-    flights: str
-    hotels: str
+    ai_recommendation: str = ""
+    search_metadata: dict = {}

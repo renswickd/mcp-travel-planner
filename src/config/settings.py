@@ -12,11 +12,7 @@ class Settings(BaseSettings):
     # AI Models
     GEMINI_API_KEY: str
     GROQ_API_KEY: str
-    
-    # SERP API Configuration
     SERPAPI_API_KEY: str
-    
-    # Search Defaults
     DEFAULT_CURRENCY: str = "USD"
     
     @property
@@ -33,7 +29,7 @@ class Settings(BaseSettings):
             "engine": "google_hotels",
             "api_key": self.SERPAPI_API_KEY,
             "currency": self.DEFAULT_CURRENCY,
-            "sort_by": "rating" # Default sort by rating
+            "sort_by": "rating"
         }
 
     class Config:
